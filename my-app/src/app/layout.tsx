@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+
+
+
+import "./globals.css";
+import Layout from "@/components/Layout";
+import { ShoppingCartContextProvider } from "@/context/ShoppingCartContext";
+
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Shopia",
+  description: "Shopia is E-commerce practice project built with Next.js 15",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+         <ShoppingCartContextProvider>
+           <Layout>
+             {children}
+           </Layout>
+         </ShoppingCartContextProvider>
+      </body>
+    </html>
+  );
+}
